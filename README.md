@@ -96,6 +96,25 @@ continuously. The Karoo ride app and Locus Map are unaffected. Other Trailforks 
 may behave differently. Check with `adb shell dumpsys location` whether Trailforks registers on the
 `fused` provider.
 
+## Versions and Karoo 2
+
+| Version | Status |
+|---|---|
+| **1.5.1** (current, `apk/karoo-fused-gps.apk`) | Fixes a crash on the **Karoo 2** (Android 8.1, API 27): before Android 10 a `LocationListener` must implement `onStatusChanged`, `onProviderEnabled` and `onProviderDisabled` itself, otherwise the app crashes as soon as the GPS status changes. Tested on the Karoo 2 on 15.12.2026: forwarding works, Trailforks 1.63.1 shows the position. No change in behaviour on the Karoo 3. |
+| **1.5** (tag `v1.5`, [release with APK](https://github.com/dansoft-ch/Karoo-TrailforksGPS/releases/tag/v1.5), copy in `apk/karoo-fused-gps-1.5-karoo3.apk`) | **Proven on the Karoo 3.** Crashes on the Karoo 2. |
+| 1.4 (tag `v1.4`) | Tested on the Karoo 3 on 21.11.2026. |
+
+On the Karoo 2 the `ACCESS_BACKGROUND_LOCATION` permission cannot be granted (it only exists from Android 10); it is not needed there.
+
+**Going back to 1.5** (if 1.5.1 causes trouble on the Karoo 3): uninstall first, because 1.5.1 has the higher version code.
+
+```
+adb uninstall ch.dansoft.karoofusedgps
+adb install apk/karoo-fused-gps-1.5-karoo3.apk
+```
+
+Then repeat the permission and mock-location commands from the installation section.
+
 ## Installation (adb)
 
 Requirements: USB debugging enabled on the Karoo, a USB cable, and

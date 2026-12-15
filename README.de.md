@@ -47,6 +47,25 @@ Ergebnis: Nach einem Neustart startet der Dienst von selbst, Trailforks folgt de
 Karoo-App und Locus Map sind nicht betroffen. Andere Versionen können sich anders verhalten; mit
 `adb shell dumpsys location` lässt sich prüfen, ob Trailforks beim `fused`-Provider angemeldet ist.
 
+## Versionen und Karoo 2
+
+| Version | Status |
+|---|---|
+| **1.5.1** (aktuell, `apk/karoo-fused-gps.apk`) | Behebt einen Absturz auf dem **Karoo 2** (Android 8.1, API 27): Bis Android 10 muss ein `LocationListener` `onStatusChanged`, `onProviderEnabled` und `onProviderDisabled` selbst umsetzen, sonst stürzt die App ab, sobald sich der GPS-Status ändert. Auf dem Karoo 2 am 15.12.2026 getestet: Weiterleitung läuft, Trailforks 1.63.1 zeigt den Standort. Für den Karoo 3 ändert sich nichts am Verhalten. |
+| **1.5** (Tag `v1.5`, [Release mit APK](https://github.com/dansoft-ch/Karoo-TrailforksGPS/releases/tag/v1.5), Kopie in `apk/karoo-fused-gps-1.5-karoo3.apk`) | **Bewährt auf dem Karoo 3.** Stürzt auf dem Karoo 2 ab. |
+| 1.4 (Tag `v1.4`) | Auf dem Karoo 3 getestet am 21.11.2026. |
+
+Auf dem Karoo 2 lässt sich die Berechtigung `ACCESS_BACKGROUND_LOCATION` nicht setzen (gibt es erst ab Android 10), sie wird dort auch nicht gebraucht.
+
+**Zurück auf 1.5** (falls 1.5.1 auf dem Karoo 3 Probleme macht): Deinstallieren ist nötig, weil 1.5.1 die höhere Versionsnummer hat.
+
+```
+adb uninstall ch.dansoft.karoofusedgps
+adb install apk/karoo-fused-gps-1.5-karoo3.apk
+```
+
+Danach die Befehle aus „Auf den Karoo bringen“ für Berechtigungen und Mock-Location erneut ausführen.
+
 ## Bauen
 
 GitHub Actions baut bei jedem Push die APK und legt sie als `apk/karoo-fused-gps.apk` ins Repository
