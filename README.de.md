@@ -99,3 +99,37 @@ adb uninstall ch.dansoft.karoofusedgps
 ```
 
 Danach läuft „fused“ wieder über Qualcomm, alles ist wie vorher.
+
+## Anleitung Karoo 2: Trailforks mit Pro einrichten
+
+Am 15.12.2026 auf einem Karoo 2 (Android 8.1) so eingerichtet:
+
+1. **USB-Debugging einschalten:** Einstellungen → Über das Gerät → 7× auf die Build-Nummer tippen,
+   dann in den Entwickleroptionen USB-Debugging aktivieren. Kabel neu einstecken und die Abfrage am
+   Karoo bestätigen. Vorher meldet sich der Karoo 2 am PC nur als Dateispeicher.
+2. **Trailforks 2024.10.1 installieren** (dieselbe Version wie auf dem Karoo 3, braucht Android 8.1;
+   die 2026er-Versionen brauchen Android 9 und laufen auf dem Karoo 2 nicht):
+   `adb install -r Trailforks_2024.10.1.apk`. Ältere Versionen wie 1.63.1 erkennen Pro über das
+   Konto nicht.
+3. **TrailforksFusedGPS ab 1.5.1 installieren** (siehe oben; 1.5 stürzt auf dem Karoo 2 ab).
+4. **Pro über das Konto, nicht über „Restore Pro Subscription“:** Restore läuft über Google Play,
+   und Google Play gibt es auf dem Karoo nicht (`BILLING_UNAVAILABLE`). Stattdessen in Trailforks mit
+   dem Trailforks/Outside-Konto einloggen; Pro muss an diesem Konto hängen.
+5. **Login bequem vom PC aus:** Mit [scrcpy](https://github.com/Genymobile/scrcpy) erscheint der
+   Karoo-Bildschirm als Fenster, getippt wird mit der PC-Tastatur:
+   `scrcpy -s <Seriennummer> --stay-awake --no-audio`. Ein Rechtsklick ins Fenster wirkt wie die
+   Zurück-Taste und blendet die Tastatur aus.
+6. **Fehlender „Weiter“/„Login“-Knopf:** Das Login-Fenster von Trailforks 2024.10.1 passt nicht auf
+   den kleinen Karoo-2-Bildschirm, der Knopf wird unsichtbar. Abhilfe: Anzeige vorübergehend
+   verkleinern, Trailforks neu starten, einloggen, dann zurückstellen:
+
+   ```
+   adb shell wm density 240
+   adb shell am force-stop com.pinkbike.trailforks
+   (Trailforks öffnen und einloggen)
+   adb shell wm density reset
+   ```
+
+   `wm density` gilt für das ganze Gerät, nicht nur für Trailforks. Deshalb nach dem Login unbedingt
+   `reset` ausführen. Der Login bleibt danach erhalten; Pro erkennt man am Logo „Trailforks PRO“ im
+   Menü.

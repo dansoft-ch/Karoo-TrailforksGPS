@@ -159,6 +159,38 @@ adb uninstall ch.dansoft.karoofusedgps
 
 After that, `fused` is served by the Qualcomm provider again, and everything is exactly as before.
 
+## Karoo 2 guide: setting up Trailforks with Pro
+
+Set up this way on a Karoo 2 (Android 8.1) on 15.12.2026:
+
+1. **Enable USB debugging:** Settings → About → tap the build number 7 times, then enable USB
+   debugging in the developer options. Replug the cable and confirm the prompt on the Karoo. Before
+   that, the Karoo 2 shows up on the PC as a storage device only.
+2. **Install Trailforks 2024.10.1** (same version as on the Karoo 3, needs Android 8.1; the 2026
+   versions need Android 9 and do not run on the Karoo 2): `adb install -r Trailforks_2024.10.1.apk`.
+   Older versions such as 1.63.1 do not pick up Pro from the account.
+3. **Install TrailforksFusedGPS 1.5.1 or later** (see above; 1.5 crashes on the Karoo 2).
+4. **Get Pro via your account, not "Restore Pro Subscription":** restore uses Google Play, which the
+   Karoo does not have (`BILLING_UNAVAILABLE`). Log in to Trailforks with your Trailforks/Outside
+   account instead; Pro must be linked to that account.
+5. **Log in comfortably from the PC:** [scrcpy](https://github.com/Genymobile/scrcpy) shows the Karoo
+   screen as a window and lets you type on the PC keyboard:
+   `scrcpy -s <serial> --stay-awake --no-audio`. A right-click in the window acts as the Back key and
+   hides the on-screen keyboard.
+6. **Missing "Continue"/"Login" button:** the login screen of Trailforks 2024.10.1 does not fit the
+   small Karoo 2 screen, and the button becomes invisible. Workaround: shrink the display
+   temporarily, restart Trailforks, log in, then reset:
+
+   ```
+   adb shell wm density 240
+   adb shell am force-stop com.pinkbike.trailforks
+   (open Trailforks and log in)
+   adb shell wm density reset
+   ```
+
+   `wm density` applies to the whole device, not just Trailforks, so always run `reset` after logging
+   in. The login is kept; Pro shows as the "Trailforks PRO" logo in the menu.
+
 ## Building
 
 There is no local Android SDK needed. GitHub Actions (`.github/workflows/build.yml`) builds the APK
