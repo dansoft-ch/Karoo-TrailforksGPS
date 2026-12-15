@@ -92,17 +92,21 @@ adb logcat -s KarooFusedGPS
 
 ## Tested with
 
-| Component | Version |
-|---|---|
-| Hammerhead Karoo 3 firmware | 1.665.2548.20 |
-| Android | 12 (API 32) |
-| Trailforks (sideloaded) | 2024.10.1 (versionCode 19168404) |
-| TrailforksFusedGPS | 1.4 (tag `v1.4`), tested 21.11.2026 |
+| Component | Karoo 3 | Karoo 2 |
+|---|---|---|
+| Karoo firmware | 1.665.2548.20 | K2_00_007_EQ3001_HW01 (ride app 4.197.1) |
+| Android | 12 (API 32) | 8.1 (API 27) |
+| Trailforks (sideloaded) | 2024.10.1 (versionCode 19168404) | 2024.10.1 (versionCode 19168404) |
+| TrailforksFusedGPS | 1.4 (tag `v1.4`), tested 21.11.2026 | 1.5.1, tested 15.12.2026 |
 
-Result: after a reboot the service starts on its own, and Trailforks follows the position
-continuously. The Karoo ride app and Locus Map are unaffected. Other Trailforks or Karoo versions
-may behave differently. Check with `adb shell dumpsys location` whether Trailforks registers on the
-`fused` provider.
+Result on the Karoo 3: after a reboot the service starts on its own, and Trailforks follows the position
+continuously. The Karoo ride app and Locus Map are unaffected.
+
+Result on the Karoo 2: forwarding runs, Trailforks registers on `fused` and shows the position
+(tested indoors over USB). Autostart after a reboot and a real ride have not been tested yet.
+
+Other Trailforks or Karoo versions may behave differently. Check with `adb shell dumpsys location`
+whether Trailforks registers on the `fused` provider.
 
 ## Versions and Karoo 2
 

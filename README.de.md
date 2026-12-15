@@ -44,16 +44,21 @@ Im Karoo-Stil: eingeschaltet schwarzer Knopf, ausgeschaltet hellgrau.
 
 ## Getestet mit
 
-| Komponente | Version |
-|---|---|
-| Hammerhead Karoo 3 Firmware | 1.665.2548.20 |
-| Android | 12 (API 32) |
-| Trailforks (Sideload) | 2024.10.1 (versionCode 19168404) |
-| TrailforksFusedGPS | 1.4 (Tag `v1.4`), getestet 21.11.2026 |
+| Komponente | Karoo 3 | Karoo 2 |
+|---|---|---|
+| Karoo-Firmware | 1.665.2548.20 | K2_00_007_EQ3001_HW01 (Ride-App 4.197.1) |
+| Android | 12 (API 32) | 8.1 (API 27) |
+| Trailforks (Sideload) | 2024.10.1 (versionCode 19168404) | 2024.10.1 (versionCode 19168404) |
+| TrailforksFusedGPS | 1.4 (Tag `v1.4`), getestet 21.11.2026 | 1.5.1, getestet 15.12.2026 |
 
-Ergebnis: Nach einem Neustart startet der Dienst von selbst, Trailforks folgt dem Standort laufend,
-Karoo-App und Locus Map sind nicht betroffen. Andere Versionen können sich anders verhalten; mit
-`adb shell dumpsys location` lässt sich prüfen, ob Trailforks beim `fused`-Provider angemeldet ist.
+Ergebnis Karoo 3: Nach einem Neustart startet der Dienst von selbst, Trailforks folgt dem Standort laufend,
+Karoo-App und Locus Map sind nicht betroffen.
+
+Ergebnis Karoo 2: Die Weiterleitung läuft, Trailforks meldet sich bei `fused` an und zeigt den Standort
+(drinnen am USB getestet). Autostart nach einem Neustart und eine echte Fahrt sind noch nicht getestet.
+
+Andere Versionen können sich anders verhalten; mit `adb shell dumpsys location` lässt sich prüfen,
+ob Trailforks beim `fused`-Provider angemeldet ist.
 
 ## Versionen und Karoo 2
 
