@@ -82,6 +82,12 @@ many fixes have been forwarded and the age of the last fix. Each step is logged:
 adb logcat -s KarooFusedGPS
 ```
 
+| Switches | Status |
+|---|---|
+| <img src="docs/app-schalter.png" width="240" alt="App switches"> | <img src="docs/app-status.png" width="240" alt="App status"> |
+
+*Screenshots from a Karoo 2, version 1.5.1. The app UI is in German.*
+
 ## Tested with
 
 | Component | Version |

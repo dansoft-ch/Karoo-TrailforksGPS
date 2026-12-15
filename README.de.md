@@ -34,6 +34,12 @@ Im Karoo-Stil: eingeschaltet schwarzer Knopf, ausgeschaltet hellgrau.
 | Autostart beim Einschalten | ein | Aus: Weiterleitung startet erst, wenn man die App öffnet (nach einem App-Update startet sie immer) |
 | Auch bei Display aus weiterleiten | ein | GPS-Anfrage läuft auch bei dunklem Display weiter, damit Aufzeichnungen in Trailforks nicht unterbrechen. Aus spart etwas Strom, Trailforks bekommt dann bei dunklem Display keine Positionen |
 
+| Schalter | Status |
+|---|---|
+| <img src="docs/app-schalter.png" width="240" alt="Schalter in der App"> | <img src="docs/app-status.png" width="240" alt="Status in der App"> |
+
+*Screenshots vom Karoo 2, Version 1.5.1.*
+
 ## Getestet mit
 
 | Komponente | Version |
