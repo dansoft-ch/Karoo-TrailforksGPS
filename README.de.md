@@ -1,10 +1,12 @@
 # TrailforksFusedGPS
 
+> **Läuft auf dem Hammerhead Karoo 2 und Karoo 3** (getestet: Karoo 3 mit Android 12, Karoo 2 mit Android 8.1 ab Version 1.5.1). Für den Karoo 2 siehe [Anleitung Karoo 2](#anleitung-karoo-2-trailforks-mit-pro-einrichten).
+
 *English version: [README.md](README.md) (ausführlicher: Problem, Ursache, Lösung)*
 
 Anzeigename auf dem Karoo: **TrailforksFusedGPS** (steht in der App-Liste direkt nach Trailforks). Paketname: `ch.dansoft.karoofusedgps`
 
-Kleine Android-App für den **Hammerhead Karoo 3**: Sie leitet die GPS-Positionen des Karoo an den
+Kleine Android-App für den **Hammerhead Karoo 2 und 3**: Sie leitet die GPS-Positionen des Karoo an den
 Android-Standortdienst **„fused“** weiter, damit nachgeladene Apps wie **Trailforks** den Standort
 laufend bekommen.
 

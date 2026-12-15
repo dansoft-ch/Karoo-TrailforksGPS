@@ -1,8 +1,10 @@
 # TrailforksFusedGPS
 
+> **Runs on the Hammerhead Karoo 2 and Karoo 3** (tested: Karoo 3 with Android 12, Karoo 2 with Android 8.1 from version 1.5.1). For the Karoo 2 see the [Karoo 2 guide](#karoo-2-guide-setting-up-trailforks-with-pro).
+
 *Deutsche Fassung: [README.de.md](README.de.md)*
 
-A small Android app for the **Hammerhead Karoo 3** that makes **sideloaded map apps such as Trailforks**
+A small Android app for the **Hammerhead Karoo 2 and 3** that makes **sideloaded map apps such as Trailforks**
 follow your position continuously. It forwards the Karoo's own GPS fixes to Android's **"fused"**
 location provider, which is broken on the Karoo.
 
