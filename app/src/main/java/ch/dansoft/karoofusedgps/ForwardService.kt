@@ -17,6 +17,7 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -105,7 +106,16 @@ class ForwardService : Service() {
         get() = gpsActive
         set(v) { gpsActive = v }
 
-    private val listener = LocationListener { loc -> onLocation(loc) }
+    // Alle Methoden ausdrücklich umsetzen: Bis Android 10 (API 29) sind onStatusChanged,
+    // onProviderEnabled und onProviderDisabled abstrakt. Mit einem Lambda stürzt die App auf dem
+    // Karoo 2 (Android 8.1) ab, sobald sich der GPS-Status ändert (AbstractMethodError).
+    private val listener = object : LocationListener {
+        override fun onLocationChanged(loc: Location) = onLocation(loc)
+        @Deprecated("Bis API 29 abstrakt, danach nicht mehr aufgerufen")
+        override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) { }
+        override fun onProviderEnabled(provider: String) { }
+        override fun onProviderDisabled(provider: String) { }
+    }
 
     // Display aus: GPS-Anfrage abmelden (spart Strom; die Karoo-App fragt für Aufzeichnungen
     // selbst an), ausser "auch bei Display aus weiterleiten" ist eingeschaltet.
